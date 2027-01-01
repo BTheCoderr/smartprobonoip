@@ -1,4 +1,5 @@
 import "server-only";
+import { capturePostHogEvent } from "./posthog-server";
 import { insertAnalyticsEvent } from "@/lib/db/analytics";
 import { resolvePartnerName } from "@/lib/partnerTracking";
 import { isSupabaseServerConfigured } from "@/lib/supabaseServer";
@@ -48,6 +49,7 @@ export async function trackServerEvent(
       route: context.route,
       metadata: context.metadata,
     });
+    await capturePostHogEvent(eventName);
   } catch {
     // Analytics must never block core flows.
   }
