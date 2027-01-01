@@ -49,7 +49,7 @@ export async function trackServerEvent(
       route: context.route,
       metadata: context.metadata,
     });
-    await capturePostHogEvent(eventName, context.anonymousId);
+    await capturePostHogEvent(eventName);
   } catch {
     // Analytics must never block core flows.
   }

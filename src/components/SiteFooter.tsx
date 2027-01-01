@@ -1,3 +1,4 @@
+import { PostHogChoice } from "@/components/analytics/PostHogChoice";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { BRAND, formatCopyrightNotice } from "@/lib/brand";
@@ -35,6 +36,7 @@ export function SiteFooter() {
             Trust Center
           </Link>
         </p>
+        <PostHogChoice />
         <p className="mt-3 text-[11px] text-navy-200 sm:text-xs">{formatCopyrightNotice()}</p>
       </div>
     </footer>
